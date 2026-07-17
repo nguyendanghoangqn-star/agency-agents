@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quà Tặng AHU Booking</title>
+<style>
+  :root{
+    --red:#e11d2a;
+    --red-dark:#c2141f;
+    --blue:#0b2f7a;
+    --blue-light:#1d4fd8;
+    --navy:#0a2559;
+    --gold:#f5a623;
+    --green:#1c8a4b;
+    --ink:#16233f;
+    --muted:#5b6b8c;
+    --bg:#eef2f9;
+    --card:#ffffff;
+    --line:#dde4f0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+  a{color:inherit;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg,#ffffff 0%,#eef2f9 100%);
+    padding:24px 0 30px;
+    border-bottom:4px solid var(--red);
+  }
+  .hero-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-badge{
+    width:52px;height:52px;border-radius:12px;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:12px;line-height:1.1;
+    flex-shrink:0;
+  }
+  .logo-text{line-height:1.15;}
+  .logo-text .brand{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:.5px;}
+  .logo-text .brand span{color:var(--red);}
+  .logo-text .tagline{font-size:11px;color:var(--red);font-style:italic;font-weight:600;}
+
+  .hero-title{
+    text-align:center;
+    margin:18px 0 6px;
+  }
+  .hero-title h1{
+    font-size:44px;
+    margin:0;
+    color:var(--red);
+    font-weight:900;
+    letter-spacing:1px;
+    text-shadow:1px 1px 0 rgba(0,0,0,.05);
+  }
+  .hero-title h1 .booking{
+    color:var(--navy);
+    display:block;
+    font-size:52px;
+  }
+  .hero-sub{
+    display:inline-block;
+    background:var(--navy);
+    color:#fff;
+    padding:8px 22px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:.5px;
+    margin-top:6px;
+  }
+  .hero-center{text-align:center;}
+
+  .hero-visual{
+    display:grid;
+    grid-template-columns:1fr 1.1fr;
+    gap:24px;
+    align-items:center;
+    margin-top:22px;
+  }
+  .badges{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    font-size:13px;
+    color:var(--navy);
+  }
+  .badge .circle{
+    width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;flex-shrink:0;
+  }
+  .badge:nth-child(1) .circle{background:var(--navy);}
+  .badge:nth-child(2) .circle{background:var(--red);}
+  .badge:nth-child(3) .circle{background:var(--navy);}
+
+  .sky-scene{
+    position:relative;
+    height:170px;
+    border-radius:16px;
+    overflow:hidden;
+    background:linear-gradient(180deg,#8ec9f2 0%,#cfe8fb 60%,#eaf5ff 100%);
+  }
+  .sky-scene .cloud{
+    position:absolute;background:#fff;border-radius:50px;opacity:.85;
+  }
+  .sky-scene .plane{
+    position:absolute;top:22px;right:14%;
+    font-size:34px;
+    transform:rotate(15deg);
+  }
+  .sky-scene .skyline{
+    position:absolute;bottom:0;left:0;right:0;height:60px;
+    background:linear-gradient(180deg,rgba(20,40,80,.15),rgba(20,40,80,.35));
+    clip-path:polygon(0% 100%,0% 40%,6% 40%,6% 20%,12% 20%,12% 55%,18% 55%,18% 30%,26% 30%,26% 60%,34% 60%,34% 15%,42% 15%,42% 50%,50% 50%,50% 25%,58% 25%,58% 65%,66% 65%,66% 35%,74% 35%,74% 55%,82% 55%,82% 20%,90% 20%,90% 45%,100% 45%,100% 100%);
+  }
+  .sky-scene .travelers{
+    position:absolute;
+    bottom:8px;left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:6px;
+    font-size:30px;
+  }
+
+  /* ---------- STEP HEADER ---------- */
+  .step-head{
+    background:var(--navy);
+    color:#fff;
+    text-align:center;
+    font-weight:800;
+    font-size:18px;
+    letter-spacing:.5px;
+    padding:12px 16px;
+    border-radius:12px 12px 0 0;
+  }
+  .card-outline{
+    border:2px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--card);
+  }
+  .card-outline.blue{border-color:#c7d5f2;}
+
+  /* ---------- MAIN GRID (section 1 + 2) ---------- */
+  main{padding:30px 0;}
+  .grid-main{
+    display:grid;
+    grid-template-columns:1fr 1.6fr;
+    gap:22px;
+    align-items:start;
+    margin-bottom:22px;
+  }
+
+  /* Section 1: form */
+  .panel1-head{background:var(--red);}
+  .panel-body{padding:20px;}
+  .lead{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5;}
+  .field{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    margin-bottom:12px;
+    background:#fbfcff;
+  }
+  .field .ic{color:var(--red);flex-shrink:0;display:flex;}
+  .field input{
+    border:none;outline:none;background:transparent;
+    font-size:14px;width:100%;color:var(--ink);
+  }
+  .btn-cta{
+    width:100%;
+    background:var(--red);
+    color:#fff;
+    border:none;
+    padding:13px;
+    border-radius:8px;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.5px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn-cta:hover{background:var(--red-dark);}
+  .note{
+    font-size:12px;
+    color:var(--muted);
+    margin:10px 0 18px;
+    display:flex;
+    gap:6px;
+    align-items:flex-start;
+  }
+  .gift-preview{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    background:#fff5f5;
+    border:1px dashed #f3b9be;
+    border-radius:10px;
+    padding:12px;
+  }
+  .gift-preview .thumb{
+    width:70px;height:70px;border-radius:10px;
+    background:#e7ebf5;
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;flex-shrink:0;
+  }
+  .gift-preview .info{font-size:12px;font-weight:700;color:var(--navy);line-height:1.4;}
+  .price-tag{
+    display:inline-block;
+    background:var(--red);
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
+    padding:3px 10px;
+    border-radius:6px;
+    margin-top:4px;
+  }
+
+  /* Section 2 */
+  .panel2-head{background:var(--blue);}
+  .step-block{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .step-block.step1{border-color:#f6cccf;background:#fff9f9;}
+  .step-block.step2{border-color:#f4d99b;background:#fffbf1;}
+  .step-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:26px;height:26px;
+    border-radius:50%;
+    color:#fff;
+    font-weight:800;
+    font-size:14px;
+    margin-right:8px;
+  }
+  .step1 .step-num{background:var(--red);}
+  .step2 .step-num{background:var(--gold);}
+  .step-title{
+    font-weight:800;
+    font-size:15px;
+    color:var(--navy);
+    display:flex;
+    align-items:center;
+    margin-bottom:8px;
+  }
+  .step1-content{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .step1-content .thumb-gift{
+    width:80px;height:80px;border-radius:10px;
+    background:#e7ebf5;
+    display:flex;align-items:center;justify-content:center;
+    font-size:34px;flex-shrink:0;
+  }
+  .step1-content p{margin:0 0 6px;font-size:13px;color:var(--ink);}
+  .total-pill{
+    display:inline-block;
+    background:#fff3cd;
+    color:#8a5a00;
+    border:1px solid #f4d99b;
+    border-radius:20px;
+    padding:5px 14px;
+    font-weight:800;
+    font-size:12.5px;
+    margin:6px 0 12px;
+  }
+  .gift-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+  }
+  .gift-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    text-align:center;
+    position:relative;
+  }
+  .gift-card .photo{
+    height:78px;
+    background:linear-gradient(135deg,#274b9c,#0b2f7a);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;color:#fff;
+    position:relative;
+  }
+  .gift-card .choose{
+    position:absolute;
+    top:6px;left:6px;
+    background:var(--gold);
+    color:#5a3900;
+    font-size:9px;
+    font-weight:800;
+    padding:3px 6px;
+    border-radius:6px;
+    line-height:1.2;
+  }
+  .gift-card .name{
+    font-weight:800;
+    font-size:12px;
+    color:var(--navy);
+    padding:8px 8px 2px;
+    min-height:32px;
+  }
+  .gift-card .price{
+    font-size:11.5px;
+    color:var(--red);
+    font-weight:800;
+    padding-bottom:10px;
+  }
+  .hint{
+    font-size:11.5px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:10px;
+  }
+  .arrow-down{
+    text-align:center;
+    color:var(--red);
+    font-size:20px;
+    margin:6px 0;
+  }
+
+  /* ---------- SECTION 3 + VIP ---------- */
+  .grid-3vip{
+    display:grid;
+    grid-template-columns:1.7fr 1fr;
+    gap:22px;
+    margin-bottom:22px;
+  }
+  .step3-head{background:var(--navy);}
+  .step3-inner{padding:20px;}
+  .step3-title{
+    font-weight:800;
+    font-size:16px;
+    color:var(--navy);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:4px;
+  }
+  .step3-title .step-num{background:var(--red);}
+  .step3-inner p.desc{font-size:13px;color:var(--ink);margin:2px 0 10px;}
+
+  .vip-card{
+    background:linear-gradient(180deg,#0b2f7a,#0a2559);
+    color:#fff;
+    border-radius:12px;
+    padding:18px;
+    height:100%;
+  }
+  .vip-card h3{
+    margin:0 0 12px;
+    font-size:15px;
+    letter-spacing:.5px;
+    text-align:center;
+  }
+  .vip-card p{font-size:12.5px;line-height:1.6;color:#dbe4fb;}
+  .voucher{
+    background:#fff;
+    border-radius:10px;
+    padding:14px;
+    margin:10px 0 14px;
+    text-align:center;
+  }
+  .voucher .vlogo{font-size:11px;font-weight:800;color:var(--navy);letter-spacing:.5px;}
+  .voucher .vamount{
+    color:var(--red);
+    font-size:22px;
+    font-weight:900;
+    margin-top:4px;
+  }
+  .voucher .vlabel{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;}
+
+  /* ---------- SECTION 4 ---------- */
+  .step4{
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:var(--card);
+    padding:22px;
+  }
+  .step4-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+    font-size:17px;
+    color:var(--navy);
+    margin-bottom:4px;
+  }
+  .step4-title .step-num{background:var(--green);width:30px;height:30px;font-size:15px;}
+  .step4 > p.sub{font-size:13px;color:var(--muted);margin:2px 0 18px;}
+  .step4-grid{
+    display:grid;
+    grid-template-columns:1fr 1.4fr 1fr;
+    gap:20px;
+    align-items:start;
+  }
+  .icon-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    text-align:center;
+  }
+  .icon-row .item{font-size:12px;color:var(--navy);font-weight:700;}
+  .icon-row .circle{
+    width:52px;height:52px;
+    border-radius:50%;
+    background:#eef2f9;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+    margin:0 auto 6px;
+  }
+  .redeem-box{
+    border:1px solid var(--green);
+    border-radius:10px;
+    padding:14px;
+  }
+  .redeem-box .redeem-title{
+    background:var(--green);
+    color:#fff;
+    font-weight:800;
+    font-size:12px;
+    text-align:center;
+    padding:6px;
+    border-radius:6px;
+    margin:-14px -14px 12px;
+  }
+  .redeem-box .amount{
+    text-align:center;
+    font-weight:800;
+    color:var(--navy);
+    font-size:13px;
+    margin-bottom:10px;
+  }
+  .redeem-items{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+  }
+  .redeem-items .thumb{
+    height:44px;
+    border-radius:8px;
+    background:#eef2f9;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+  }
+  .gift-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink);
+  }
+  .gift-note .boxes{font-size:34px;margin-bottom:6px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy);
+    color:#fff;
+    padding:26px 0;
+    margin-top:10px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:24px;
+    align-items:center;
+  }
+  .foot-logo{display:flex;align-items:center;gap:10px;}
+  .foot-logo .brand{font-weight:800;font-size:16px;}
+  .foot-logo .brand span{color:var(--red);}
+  .foot-logo .tagline{font-size:10px;color:#f28b90;font-style:italic;}
+  .foot-info div{
+    font-size:12.5px;
+    color:#dbe4fb;
+    margin-bottom:6px;
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+  }
+  .foot-info strong{color:#fff;}
+  .qr-block{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#0d2f70;
+    padding:10px 14px;
+    border-radius:10px;
+  }
+  .qr-box{
+    width:64px;height:64px;
+    background:#fff;
+    border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;color:#333;
+    text-align:center;
+  }
+  .qr-block .qtext{
+    font-size:12px;font-weight:800;color:var(--red);
+    line-height:1.3;
+    max-width:110px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .hero-visual{grid-template-columns:1fr;}
+    .grid-main{grid-template-columns:1fr;}
+    .grid-3vip{grid-template-columns:1fr;}
+    .step4-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;text-align:center;}
+    .foot-info div{justify-content:center;}
+    .qr-block{justify-content:center;margin:0 auto;}
+  }
+  @media (max-width: 560px){
+    .hero-title h1{font-size:30px;}
+    .hero-title h1 .booking{font-size:36px;}
+    .gift-grid{grid-template-columns:1fr;}
+    .icon-row{grid-template-columns:repeat(2,1fr);}
+    .redeem-items{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="logo">
+        <div class="logo-badge">AHU</div>
+        <div class="logo-text">
+          <div class="brand">AHU <span>BOOKING</span></div>
+          <div class="tagline">Cùng bạn khám phá thế giới!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-center hero-title">
+      <h1>QUÀ TẶNG<span class="booking">AHU BOOKING</span></h1>
+      <div class="hero-sub">ĐẶT VÉ DỄ DÀNG – NHẬN QUÀ XỨNG ĐÁNG</div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="badges">
+        <div class="badge"><span class="circle">🎫</span> GIÁ VÉ<br>PHỔ THÔNG</div>
+        <div class="badge"><span class="circle">🛋️</span> TRẢI NGHIỆM<br>THƯƠNG GIA</div>
+        <div class="badge"><span class="circle">🎁</span> QUÀ TẶNG<br>HẤP DẪN</div>
+      </div>
+      <div class="sky-scene">
+        <div class="cloud" style="width:70px;height:24px;top:14px;left:8%;"></div>
+        <div class="cloud" style="width:50px;height:18px;top:40px;left:30%;"></div>
+        <div class="cloud" style="width:60px;height:20px;top:10px;left:60%;"></div>
+        <div class="plane">✈️</div>
+        <div class="skyline"></div>
+        <div class="travelers">🧑‍💼👧👩‍🦰</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ============ SECTION 1 (form) + SECTION 2 (chi tiết quà) ============ -->
+  <div class="grid-main">
+
+    <!-- Section 1 -->
+    <div class="card-outline">
+      <div class="step-head panel1-head">1. ĐĂNG KÝ NHẬN QUÀ</div>
+      <div class="panel-body">
+        <p class="lead">Điền thông tin để nhận ngay quà tặng và tham gia chương trình ưu đãi từ AhuBooking!</p>
+
+        <form id="giftForm">
+          <div class="field">
+            <span class="ic">👤</span>
+            <input type="text" placeholder="Họ và tên" required>
+          </div>
+          <div class="field">
+            <span class="ic">📞</span>
+            <input type="tel" placeholder="Số điện thoại" required>
+          </div>
+          <div class="field">
+            <span class="ic">✉️</span>
+            <input type="email" placeholder="Email (không bắt buộc)">
+          </div>
+          <div class="field">
+            <span class="ic">📍</span>
+            <input type="text" placeholder="Địa chỉ (tùy chọn)">
+          </div>
+          <button type="submit" class="btn-cta">ĐĂNG KÝ NGAY</button>
+        </form>
+
+        <div class="note">🎁 Quà tặng sẽ được gửi đến bạn sau khi đăng ký thành công!</div>
+
+        <div class="gift-preview">
+          <div class="thumb">🛏️</div>
+          <div class="info">
+            NHẬN NGAY<br>GỐI HƠI DU LỊCH
+            <div class="price-tag">Trị giá 40.000 VNĐ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="card-outline blue">
+      <div class="step-head panel2-head">2. CHI TIẾT QUÀ TẶNG</div>
+      <div class="panel-body">
+
+        <!-- Step 1 -->
+        <div class="step-block step1">
+          <div class="step-title"><span class="step-num">1</span> ĐĂNG KÝ NHẬN QUÀ</div>
+          <div class="step1-content">
+            <div class="thumb-gift">🛏️</div>
+            <div>
+              <p>Đăng ký thông tin thành công<br>Nhận ngay gối hơi du lịch</p>
+              <div class="price-tag">Trị giá 40.000 VNĐ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="arrow-down">↓</div>
+
+        <!-- Step 2 -->
+        <div class="step-block step2">
+          <div class="step-title"><span class="step-num">2</span> MUA VÉ NỘI ĐỊA, CHÂU Á</div>
+          <p style="margin:0 0 4px;font-size:13px;">Nhận ngay 1 trong 3 quà tặng hấp dẫn</p>
+          <div class="total-pill">TỔNG GIÁ TRỊ QUÀ TẶNG LÊN ĐẾN 666.000 VNĐ</div>
+
+          <div class="gift-grid">
+            <div class="gift-card">
+              <div class="photo"><span class="choose">CHỌN 1<br>TRONG 3</span>🛋️</div>
+              <div class="name">PHÒNG CHỜ THƯƠNG GIA NỘI ĐỊA</div>
+              <div class="price">Trị giá 360.000 VNĐ</div>
+            </div>
+            <div class="gift-card">
+              <div class="photo"><span class="choose">CHỌN 1<br>TRONG 3</span>📶</div>
+              <div class="name">eSIM QUỐC TẾ</div>
+              <div class="price">Trị giá 200.000 VNĐ</div>
+            </div>
+            <div class="gift-card">
+              <div class="photo"><span class="choose">CHỌN 1<br>TRONG 3</span>🎒</div>
+              <div class="name">BALO DU LỊCH</div>
+              <div class="price">Trị giá 200.000 VNĐ</div>
+            </div>
+          </div>
+          <div class="hint">Sau khi hoàn thành bước này, bạn sẽ được kích hoạt quyền lợi ở bước 3</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down" style="margin:-6px 0 18px;">↓</div>
+
+  <!-- ============ SECTION 3 + VIP ============ -->
+  <div class="grid-3vip">
+    <div class="card-outline">
+      <div class="step-head step3-head">&nbsp;</div>
+      <div class="step3-inner">
+        <div class="step3-title"><span class="step-num">3</span> MUA VÉ ÚC, ÂU, MỸ – NHẬN QUÀ VIP</div>
+        <p class="desc">Nhận ngay 1 trong 3 quà tặng cao cấp</p>
+        <div class="total-pill">TỔNG GIÁ TRỊ QUÀ TẶNG LÊN ĐẾN 1.000.000 VNĐ</div>
+
+        <div class="gift-grid" style="margin-top:14px;">
+          <div class="gift-card">
+            <div class="photo"><span class="choose">CHỌN 1<br>TRONG 3</span>🛋️</div>
+            <div class="name">PHÒNG CHỜ THƯƠNG GIA QUỐC TẾ</div>
+            <div class="price">Trị giá 1.000.000 VNĐ</div>
+          </div>
+          <div class="gift-card">
+            <div class="photo"><span class="choose">CHỌN 1<br>TRONG 3</span>🛃</div>
+            <div class="name">FAST TRACK SÂN BAY</div>
+            <div class="price">Trị giá 1.000.000 VNĐ</div>
+          </div>
+          <div class="gift-card">
+            <div class="photo"><span class="choose">CHỌN 1<br>TRONG 3</span>🧳</div>
+            <div class="name">VALI DU LỊCH</div>
+            <div class="price">Trị giá 1.000.000 VNĐ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vip-card">
+      <h3>DÀNH CHO KHÁCH VIP</h3>
+      <p>Nếu bạn có mã Voucher quà tặng AHU Booking</p>
+      <div class="voucher">
+        <div class="vlogo">AHU BOOKING</div>
+        <div class="vamount">1.000.000</div>
+        <div class="vlabel">VIP GIFT VOUCHER 🎁</div>
+      </div>
+      <p>Bạn sẽ nhận ngay quà VIP trị giá <strong style="color:#fff;">1.000.000 VNĐ</strong> khi mua vé Úc, Âu, Mỹ mà không cần thực hiện bước 2.</p>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 4 ============ -->
+  <div class="step4">
+    <div class="step4-title"><span class="step-num">4</span> TÍCH ĐIỂM ĐỔI QUÀ</div>
+    <p class="sub">Bay càng nhiều – Tích càng nhiều – Quà càng lớn!</p>
+
+    <div class="step4-grid">
+      <div class="icon-row">
+        <div class="item"><div class="circle">✈️</div>Tích điểm<br>vé máy bay</div>
+        <div class="item"><div class="circle">🛂</div>Tích điểm<br>visa</div>
+        <div class="item"><div class="circle">🏨</div>Tích điểm<br>khách sạn</div>
+        <div class="item"><div class="circle">🤝</div>Tích điểm<br>giới thiệu</div>
+      </div>
+
+      <div class="redeem-box">
+        <div class="redeem-title">ĐỔI QUÀ HẤP DẪN</div>
+        <div class="amount">Giá trị quà tặng từ 200.000đ đến 2.000.000đ</div>
+        <div class="redeem-items">
+          <div class="thumb">🍯</div>
+          <div class="thumb">🌿</div>
+          <div class="thumb">🥢</div>
+          <div class="thumb">🍣</div>
+        </div>
+      </div>
+
+      <div class="gift-note">
+        <div class="boxes">🎁🎀🎁</div>
+        Đổi quà xong, điểm số sẽ được cộng dồn để bạn bắt đầu hành trình tích lũy mới.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap footer-grid">
+    <div class="foot-logo">
+      <div class="logo-badge">AHU</div>
+      <div>
+        <div class="brand">AHU <span>BOOKING</span></div>
+        <div class="tagline">Cùng bạn khám phá thế giới!</div>
+      </div>
+    </div>
+
+    <div class="foot-info">
+      <div><strong>Công ty TNHH Du lịch &amp; Di trú AHU</strong></div>
+      <div>📍 752/52A Lạc Long Quân, P. Tân Hòa, TP.HCM, Việt Nam</div>
+      <div>📞 Hotline: 028.3600.1800 – Zalo: 0931682868</div>
+      <div>🌐 Website: AhuBooking.com &nbsp; ✉️ Email: Ticket.AhuBooking@gmail.com</div>
+    </div>
+
+    <div class="qr-block">
+      <div class="qr-box">QR CODE</div>
+      <div class="qtext">QUÉT QR<br>ĐĂNG KÝ NGAY!</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('giftForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Cảm ơn bạn đã đăng ký! Quà tặng gối hơi du lịch sẽ được gửi tới bạn sớm nhất.');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
